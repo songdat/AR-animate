@@ -1,128 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width,
-               initial-scale=1.0,
-               maximum-scale=1.0,
-               user-scalable=no">
+<title>AR Blender Model</title>
 
-<title>Custom Marker Blender AR</title>
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
 
-<!-- A-Frame -->
-<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
-
-<!-- AR.js -->
 <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
 <style>
-html, body{
+body{
     margin:0;
-    padding:0;
     overflow:hidden;
-    width:100%;
-    height:100%;
-    background:black;
-}
-
-canvas{
-    width:100% !important;
-    height:100% !important;
-}
-
-/* INFO BOX */
-#info{
-    position:fixed;
-    top:10px;
-    left:50%;
-    transform:translateX(-50%);
-    background:rgba(0,0,0,0.7);
-    color:white;
-    padding:10px 20px;
-    border-radius:12px;
-    font-family:Arial;
-    z-index:999;
 }
 </style>
 </head>
 
 <body>
 
-<div id="info">
-    Point camera at your custom marker
-</div>
-
-<a-scene
-
-    vr-mode-ui="enabled:false"
-
-    renderer="
-        antialias:true;
-        alpha:true;
-        precision:mediump;
-    "
-
-    arjs="
-        sourceType:webcam;
-        debugUIEnabled:false;
-        detectionMode:mono;
-    ">
+<a-scene embedded arjs>
 
     <!-- CUSTOM MARKER -->
     <a-marker
-        id="marker"
         type="pattern"
         url="pattern-marker.patt">
 
-        <!-- LIGHT -->
-        <a-light
-            type="ambient"
-            intensity="1">
-        </a-light>
-
-        <a-light
-            type="directional"
-            position="1 2 1"
-            intensity="1">
-        </a-light>
-
         <!-- BLENDER MODEL -->
         <a-entity
-
             gltf-model="model.glb"
-
+            scale="0.5 0.5 0.5"
             position="0 0 0"
-
-            rotation="0 0 0"
-
-            scale="1 1 1"
-
             animation-mixer>
-
         </a-entity>
 
     </a-marker>
 
     <!-- CAMERA -->
-    <a-entity camera="fov:110"></a-entity>
+    <a-entity camera></a-entity>
 
 </a-scene>
-
-<script>
-const marker = document.querySelector("#marker");
-const info = document.querySelector("#info");
-
-// Marker detected
-marker.addEventListener("markerFound", () => {
-    info.innerHTML = "✅ Marker detected";
-});
-
-// Marker lost
-marker.addEventListener("markerLost", () => {
-    info.innerHTML = "❌ Marker lost";
-});
-</script>
 
 </body>
 </html>
