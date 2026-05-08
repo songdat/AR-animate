@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
 
-<title>Blender AR Model</title>
+<title>Custom Marker Blender AR</title>
 
 <!-- A-Frame -->
 <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
@@ -13,61 +17,56 @@
 <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
 <style>
-body{
+html, body{
     margin:0;
+    padding:0;
     overflow:hidden;
-    font-family:Arial, sans-serif;
+    width:100%;
+    height:100%;
+    background:black;
 }
 
-/* TOP STATUS */
-#status{
+canvas{
+    width:100% !important;
+    height:100% !important;
+}
+
+/* INFO BOX */
+#info{
     position:fixed;
     top:10px;
     left:50%;
     transform:translateX(-50%);
     background:rgba(0,0,0,0.7);
     color:white;
-    padding:12px 20px;
-    border-radius:12px;
-    z-index:999;
-    text-align:center;
-    font-size:16px;
-}
-
-/* LOADING */
-#loading{
-    position:fixed;
-    bottom:20px;
-    left:50%;
-    transform:translateX(-50%);
-    background:white;
-    color:black;
     padding:10px 20px;
     border-radius:12px;
+    font-family:Arial;
     z-index:999;
-    font-size:15px;
 }
 </style>
 </head>
 
 <body>
 
-<div id="status">
-    Point camera at your marker
-</div>
-
-<div id="loading">
-    Loading AR Camera...
+<div id="info">
+    Point camera at your custom marker
 </div>
 
 <a-scene
-    embedded
-    vr-mode-ui="enabled: false"
-    renderer="logarithmicDepthBuffer: true;"
+
+    vr-mode-ui="enabled:false"
+
+    renderer="
+        antialias:true;
+        alpha:true;
+        precision:mediump;
+    "
+
     arjs="
-        trackingMethod: best;
-        sourceType: webcam;
-        debugUIEnabled: false;
+        sourceType:webcam;
+        debugUIEnabled:false;
+        detectionMode:mono;
     ">
 
     <!-- CUSTOM MARKER -->
@@ -79,7 +78,6 @@ body{
         <!-- LIGHT -->
         <a-light
             type="ambient"
-            color="#ffffff"
             intensity="1">
         </a-light>
 
@@ -91,43 +89,38 @@ body{
 
         <!-- BLENDER MODEL -->
         <a-entity
-            gltf-model="model.glb"
-            position="0 0 0"
-            rotation="0 0 0"
-            scale="0.5 0.5 0.5"
-            animation-mixer>
-        </a-entity>
 
-        <!-- OPTIONAL FLOOR -->
-        <a-plane
+            gltf-model="model.glb"
+
             position="0 0 0"
-            rotation="-90 0 0"
-            width="3"
-            height="3"
-            color="#444">
-        </a-plane>
+
+            rotation="0 0 0"
+
+            scale="1 1 1"
+
+            animation-mixer>
+
+        </a-entity>
 
     </a-marker>
 
     <!-- CAMERA -->
-<a-entity camera="fov: 110"></a-entity>
+    <a-entity camera="fov:110"></a-entity>
 
 </a-scene>
 
 <script>
 const marker = document.querySelector("#marker");
-const statusBox = document.querySelector("#status");
-const loading = document.querySelector("#loading");
+const info = document.querySelector("#info");
 
 // Marker detected
 marker.addEventListener("markerFound", () => {
-    loading.style.display = "none";
-    statusBox.innerHTML = "✅ Marker detected";
+    info.innerHTML = "✅ Marker detected";
 });
 
 // Marker lost
 marker.addEventListener("markerLost", () => {
-    statusBox.innerHTML = "❌ Marker lost";
+    info.innerHTML = "❌ Marker lost";
 });
 </script>
 
